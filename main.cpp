@@ -1,24 +1,37 @@
 #include <iostream>
-#include <algorithm>
+#include <fstream>
 #include <string>
 using namespace std;
 
 int main()
 {
-    string names[4] = {
-        "Hadeer Mahmoud",
-        "Youssef Ali",
-        "Ahmed Mostafa",
-        "Esraa Ebrahim"
-    };
+    string name, id;
+    float grade;
 
-    sort(names, names + 4);
+    cout << "Enter student full name: ";
+    getline(cin, name);
 
-    cout << "Names in ascending order:" << endl;
+    cout << "Enter student ID: ";
+    cin >> id;
 
-    for (int i = 0; i < 4; i++)
+    cout << "Enter student grade: ";
+    cin >> grade;
+
+    ofstream output("Student.txt");
+
+    if (output.is_open())
     {
-        cout << names[i] << endl;
+        output << "Student Name: " << name << endl;
+        output << "Student ID: " << id << endl;
+        output << "Student Grade: " << grade << endl;
+
+        output.close();
+
+        cout << "Data saved successfully.";
+    }
+    else
+    {
+        cout << "Error opening file.";
     }
 
     return 0;
