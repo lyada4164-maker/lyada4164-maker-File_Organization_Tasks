@@ -1,0 +1,5 @@
+# depslib dependency file v1.0
+1795744225 source:c:\users\dell\desktop\file_organization_tasks\task2\main.cpp
+	<iostream>
+	<fstream>
+
